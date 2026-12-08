@@ -55,7 +55,7 @@ otplata, rad u više valuta i PDF izvještaj. Napisana u čistom HTML/CSS/JavaSc
 **Izvještaj**
 
 - Dugme **Generiši PDF** pravi izvještaj sa parametrima, sažetkom, efektima prijevremene
-  otplate, grafikonima i kompletnim planom otplate ([primjer izvještaja](primjer/Kreditni_izvjestaj_2026-11-12.pdf))
+  otplate, grafikonima i kompletnim planom otplate ([primjer izvještaja](KreditniKalkulator/KreditniKalkulator/primjer/Kreditni_izvjestaj_2026-11-12.pdf))
 
 ## Snimci ekrana
 
@@ -64,46 +64,46 @@ otplata, rad u više valuta i PDF izvještaj. Napisana u čistom HTML/CSS/JavaSc
 Kredit od 50.000 BAM na 10 godina, sa stopom 5,5 % koja od 25. mjeseca raste na 6,5 %.
 Rata opada iz mjeseca u mjesec jer je dio glavnice u svakoj rati isti.
 
-![Linearni model sa varijabilnom stopom](docs/screenshots/02_linearni_varijabilna.png)
+![Linearni model sa varijabilnom stopom](KreditniKalkulator/KreditniKalkulator/docs/screenshots/02_linearni_varijabilna.png)
 
 ### Djelomična prijevremena otplata, prikaz u EUR
 
 Isti kredit (vođen u BAM, prikazan u EUR), uz uplatu 10.000 BAM nakon 24. rate i
 naknadu od 1 %. Uz zadržanu ratu, kredit se zatvara 26 mjeseci ranije.
 
-![Djelomična prijevremena otplata](docs/screenshots/03_prijevremena_eur.png)
+![Djelomična prijevremena otplata](KreditniKalkulator/KreditniKalkulator/docs/screenshots/03_prijevremena_eur.png)
 
 | Efekti i grafikon preostale glavnice | Plan otplate (mjesec uplate je istaknut) |
 | :---: | :---: |
-| ![Efekti prijevremene otplate](docs/screenshots/04_efekti_grafikon.png) | ![Plan otplate](docs/screenshots/05_plan_otplate.png) |
+| ![Efekti prijevremene otplate](KreditniKalkulator/KreditniKalkulator/docs/screenshots/04_efekti_grafikon.png) | ![Plan otplate](KreditniKalkulator/KreditniKalkulator/docs/screenshots/05_plan_otplate.png) |
 
 ### Potpuna prijevremena otplata
 
 Zatvaranje kredita nakon 24. rate: tabela efekata prikazuje uštedu na kamati umanjenu za naknadu banke.
 
-![Potpuna prijevremena otplata](docs/screenshots/06_potpuna_otplata.png)
+![Potpuna prijevremena otplata](KreditniKalkulator/KreditniKalkulator/docs/screenshots/06_potpuna_otplata.png)
 
 ### Validacija unosa
 
 Neispravna polja se označe crveno, a greške se izlistaju iznad rezultata. Dok je unos
 neispravan, dugme za PDF je onemogućeno.
 
-![Validacija unosa](docs/screenshots/07_validacija.png)
+![Validacija unosa](KreditniKalkulator/KreditniKalkulator/docs/screenshots/07_validacija.png)
 
 ### PDF izvještaj
 
-<img src="docs/screenshots/08_pdf_izvjestaj_str1.png" alt="Prva strana PDF izvještaja" width="600">
+<img src="KreditniKalkulator/KreditniKalkulator/docs/screenshots/08_pdf_izvjestaj_str1.png" alt="Prva strana PDF izvještaja" width="600">
 
 ## Pokretanje
 
 ### Lokalno
 
 1. Klonirajte repozitorij ili preuzmite ZIP (**Code → Download ZIP**) i raspakujte ga.
-2. Otvorite `index.html` dvoklikom (Chrome, Edge ili Firefox).
+2. Otvorite `KreditniKalkulator/KreditniKalkulator/index.html` dvoklikom (Chrome, Edge ili Firefox).
 
 ```bash
 git clone <url-repozitorija>
-cd KreditniKalkulator
+cd <naziv-repozitorija>/KreditniKalkulator/KreditniKalkulator
 # zatim otvorite index.html u pregledniku
 ```
 
@@ -115,6 +115,8 @@ stranice preko `file://`.
 
 Aplikacija je potpuno statična, pa se može objaviti bez ikakvih izmjena:
 **Settings → Pages → Deploy from a branch**, izaberite granu i folder `/ (root)`.
+Aplikacija je zatim dostupna na adresi
+`https://<korisnik>.github.io/<naziv-repozitorija>/KreditniKalkulator/KreditniKalkulator/`.
 
 ### Internet konekcija
 
@@ -229,5 +231,5 @@ stvarna rata može malo razlikovati. Aplikacija ne računa efektivnu kamatnu sto
 ## Licence trećih strana
 
 - [pdf-lib](https://github.com/Hopding/pdf-lib) – MIT licenca, © 2019 Andrew Dillon
-  (vidi [`lib/pdf-lib-LICENSE.md`](lib/pdf-lib-LICENSE.md))
+  (vidi [`lib/pdf-lib-LICENSE.md`](KreditniKalkulator/KreditniKalkulator/lib/pdf-lib-LICENSE.md))
 - Kursevi: [Frankfurter](https://frankfurter.dev), na osnovu ECB referentnih kurseva
