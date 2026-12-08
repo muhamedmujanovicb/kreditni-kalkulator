@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kreditni kalkulator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===================== VIEW: jedina stranica aplikacije ===================== -->
+
+<header class="titlebar">
+    <span class="app-icon">KK</span>
+    <span class="app-title">Kreditni kalkulator</span>
+    <span class="app-sub">Elektronsko bankarstvo i platni promet – Zadatak 2</span>
+</header>
+
+<nav class="toolbar">
+    <button type="button" id="btnCalculate" class="btn primary">Izračunaj</button>
+    <button type="button" id="btnReset" class="btn">Resetuj</button>
+    <span class="sep"></span>
+    <button type="button" id="btnPdf" class="btn" disabled>Generiši PDF</button>
+    <span class="sep"></span>
+    <label for="displayCurrency">Prikaz u valuti:</label>
+    <select id="displayCurrency"></select>
+    <button type="button" id="btnRates" class="btn">Osvježi kurs</button>
+</nav>
+
+<div class="layout">
+
+    <!-- ---------- Lijevi panel: unos parametara ---------- -->
+    <aside class="sidebar">
+        <form id="loanForm" novalidate autocomplete="off">
+
+            <fieldset>
+                <legend>Osnovni parametri</legend>
+                <label for="principal">Iznos kredita (glavnica)</label>
+                <div class="row">
+                    <input type="number" id="principal" min="1" step="any" value="50000">
+                    <select id="currency" class="narrow"></select>
+                </div>
+
+                <label for="term">Rok otplate</label>
+                <div class="row">
+                    <input type="number" id="term" min="1" step="1" value="10">
+                    <select id="termUnit" class="narrow">
+                        <option value="years" selected>godina</option>
+                        <option value="months">mjeseci</option>
+                    </select>
+                </div>
+
+                <span class="label">Tip otplate</span>
+                <label class="radio"><input type="radio" name="repaymentType" value="annuity" checked> Anuiteti (jednake mjesečne rate)</label>
+                <label class="radio"><input type="radio" name="repaymentType" value="linear"> Linearni model (jednaka otplata glavnice)</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Kamatna stopa</legend>
+                <label for="annualRate">Godišnja nominalna kamatna stopa (%)</label>
+                <input type="number" id="annualRate" min="0" max="50" step="0.01" value="5.5">
+
+                <span class="label">Vrsta kamatne stope</span>
+                <label class="radio"><input type="radio" name="rateType" value="fixed" checked> Fiksna</label>
+                <label class="radio"><input type="radio" name="rateType" value="variable"> Varijabilna</label>
+
+                <div id="variableBox" class="sub hidden">
+                    <label for="rateChangeMonth">Promjena stope od mjeseca</label>
+                    <input type="number" id="rateChangeMonth" min="2" step="1" value="25">
+                    <label for="newRate">Nova godišnja stopa (%)</label>
+                    <input type="number" id="newRate" min="0" max="50" step="0.01" value="6.5">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Prijevremena otplata</legend>
+                <label class="check"><input type="checkbox" id="ppEnabled"> Uključi prijevremenu otplatu</label>
+
+                <div id="ppBox" class="sub hidden">
+                    <span class="label">Vrsta</span>
+                    <label class="radio"><input type="radio" name="ppType" value="partial" checked> Djelomična</label>
+                    <label class="radio"><input type="radio" name="ppType" value="full"> Potpuna (zatvaranje kredita)</label>
+
+                    <label for="ppMonth">Nakon rate broj (mjesec)</label>
+                    <input type="number" id="ppMonth" min="1" step="1" value="24">
+
+                    <div id="ppPartialBox">
+                        <label for="ppAmount">Iznos uplate (u valuti kredita)</label>
+                        <input type="number" id="ppAmount" min="1" step="any" value="10000">
+
+                        <span class="label">Nakon djelomične otplate</span>
+                        <label class="radio"><input type="radio" name="ppStrategy" value="reduceTerm" checked> Zadrži ratu, skrati rok</label>
+                        <label class="radio"><input type="radio" name="ppStrategy" value="reduceInstallment"> Zadrži rok, smanji ratu</label>
+                    </div>
+
+                    <label for="ppFee">Naknada banke za prijevremenu otplatu (%)</label>
+                    <input type="number" id="ppFee" min="0" max="10" step="0.01" value="1">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Kursna lista</legend>
+                <div id="rateInfo" class="muted">Učitavanje kursne liste…</div>
+                <table class="mini" id="rateTable"></table>
+            </fieldset>
+        </form>
+    </aside>
+
+    <!-- ---------- Desni panel: rezultati ---------- -->
+    <main class="content">
+        <div id="errorBox" class="msg error hidden"></div>
+        <div id="noteBox" class="msg info hidden"></div>
+
+        <section class="panel">
+            <h2>Sažetak kredita</h2>
+            <table class="kv" id="summaryTable"></table>
+        </section>
+
+        <section class="panel hidden" id="effectPanel">
+            <h2>Efekti prijevremene otplate</h2>
+            <table class="grid compare" id="effectTable"></table>
+        </section>
+
+        <section class="panel">
+            <h2>Preostala glavnica kroz vrijeme</h2>
+            <div class="chart-wrap"><canvas id="chartBalance"></canvas></div>
+        </section>
+
+        <section class="panel">
+            <h2>Odnos kamate i glavnice (po godinama)</h2>
+            <div class="chart-wrap"><canvas id="chartSplit"></canvas></div>
+        </section>
+
+        <section class="panel">
+            <h2>Ukupna otplata</h2>
+            <div class="chart-wrap"><canvas id="chartTotal"></canvas></div>
+        </section>
+
+        <section class="panel">
+            <h2>Plan otplate (mjesečne rate)</h2>
+            <div class="table-wrap">
+                <table class="grid" id="scheduleTable"></table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer class="statusbar">
+    <span id="status">Spremno</span>
+    <span id="statusRight"></span>
+</footer>
+
+<!-- Biblioteka za PDF (lokalna kopija, radi bez interneta) -->
+<script src="lib/pdf-lib.min.js"></script>
+
+<!-- Models -->
+<script src="js/models/LoanModel.js"></script>
+<script src="js/models/CurrencyModel.js"></script>
+
+<!-- Services -->
+<script src="js/services/FormatService.js"></script>
+<script src="js/services/ExchangeRateService.js"></script>
+<script src="js/services/PdfService.js"></script>
+
+<!-- Views -->
+<script src="js/views/ChartView.js"></script>
+<script src="js/views/LoanView.js"></script>
+
+<!-- Controller -->
+<script src="js/controllers/LoanController.js"></script>
+
+<!-- Pokretanje -->
+<script src="js/app.js"></script>
+</body>
+</html>

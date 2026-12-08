@@ -1,0 +1,166 @@
+/* Jednostavan "office" stil – bez animacija, prijelaza i sjena koje opterećuju GPU */
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font: 13px "Segoe UI", Calibri, Arial, sans-serif;
+    color: #222;
+    background: #f3f3f3;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Naslovna traka ---------- */
+.titlebar {
+    background: #2b579a;
+    color: #fff;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.app-icon {
+    background: #fff;
+    color: #2b579a;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px 5px;
+}
+.app-title { font-size: 15px; font-weight: 600; }
+.app-sub { font-size: 12px; opacity: .85; margin-left: auto; }
+
+/* ---------- Alatna traka ---------- */
+.toolbar {
+    background: #fafafa;
+    border-bottom: 1px solid #d0d0d0;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.toolbar .sep { width: 1px; height: 22px; background: #d0d0d0; margin: 0 6px; }
+.toolbar label { margin-left: 2px; }
+
+.btn {
+    font: inherit;
+    background: #fff;
+    border: 1px solid #adadad;
+    padding: 4px 14px;
+    cursor: pointer;
+}
+.btn:hover:not(:disabled) { background: #e5f1fb; border-color: #0078d7; }
+.btn:disabled { color: #999; cursor: default; background: #f4f4f4; border-color: #ccc; }
+.btn.primary { background: #2b579a; color: #fff; border-color: #2b579a; }
+.btn.primary:hover { background: #24497f; }
+
+select, input[type=number] {
+    font: inherit;
+    border: 1px solid #adadad;
+    padding: 3px 5px;
+    background: #fff;
+}
+input[type=number]:focus, select:focus { outline: 1px solid #0078d7; border-color: #0078d7; }
+input.invalid { border-color: #c50f1f; background: #fdf3f4; }
+
+/* ---------- Raspored ---------- */
+.layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+}
+.sidebar {
+    flex: 0 0 310px;
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    padding: 8px 10px 10px;
+}
+.content { flex: 1 1 auto; min-width: 0; }
+
+fieldset {
+    border: 1px solid #d0d0d0;
+    margin: 6px 0 10px;
+    padding: 6px 10px 10px;
+}
+legend { color: #2b579a; font-weight: 600; padding: 0 4px; }
+
+.sidebar label, .sidebar .label { display: block; margin: 8px 0 3px; }
+.sidebar label.radio, .sidebar label.check { margin: 3px 0; font-weight: normal; }
+.sidebar input[type=number] { width: 100%; }
+.sidebar .row { display: flex; gap: 6px; }
+.sidebar .row input { flex: 1 1 auto; }
+.sidebar .narrow { flex: 0 0 90px; }
+.sub { border-left: 3px solid #dbe5f3; padding-left: 8px; margin-top: 6px; }
+.muted { color: #666; font-size: 12px; }
+
+/* ---------- Paneli rezultata ---------- */
+.panel {
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    margin-bottom: 12px;
+    padding: 0 12px 12px;
+}
+.panel h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2b579a;
+    margin: 0 -12px 10px;
+    padding: 7px 12px;
+    background: #f7f9fc;
+    border-bottom: 1px solid #e0e0e0;
+}
+.chart-wrap { width: 100%; }
+canvas { display: block; }
+
+.msg { border: 1px solid; padding: 8px 12px; margin-bottom: 12px; }
+.msg.error { background: #fdf3f4; border-color: #e8a9b0; color: #8a0b16; }
+.msg.info { background: #eef5fc; border-color: #a9c7e8; color: #1c4a7a; }
+.msg ul { margin: 4px 0 0 18px; padding: 0; }
+
+/* ---------- Tabele ---------- */
+table { border-collapse: collapse; }
+table.kv { width: 100%; }
+table.kv td { padding: 5px 8px; border-bottom: 1px solid #eee; }
+table.kv td:nth-child(odd) { color: #555; width: 25%; }
+table.kv td:nth-child(even) { font-weight: 600; text-align: right; width: 25%; padding-right: 20px; }
+table.kv tr.total td { background: #f2f6fb; }
+
+table.grid { width: 100%; font-variant-numeric: tabular-nums; }
+table.grid th, table.grid td { border: 1px solid #dcdcdc; padding: 4px 8px; text-align: right; white-space: nowrap; }
+table.grid th { background: #eef2f8; font-weight: 600; position: sticky; top: 0; }
+table.grid td:first-child, table.grid th:first-child { text-align: center; }
+table.grid tbody tr:nth-child(even) { background: #fafafa; }
+table.grid tr.pp td { background: #fff7e0; }
+table.grid tr.ratechg td { background: #eef7ee; }
+table.grid tfoot td { font-weight: 600; background: #eef2f8; }
+table.compare td:first-child { text-align: left; }
+table.compare th:first-child { text-align: left; }
+.good { color: #107c10; }
+
+.table-wrap { max-height: 520px; overflow: auto; border: 1px solid #dcdcdc; }
+.table-wrap table.grid { border: none; }
+
+table.mini { width: 100%; margin-top: 6px; font-size: 12px; }
+table.mini td { padding: 2px 4px; border-bottom: 1px solid #f0f0f0; }
+table.mini td:last-child { text-align: right; }
+
+/* ---------- Statusna traka ---------- */
+.statusbar {
+    position: sticky;
+    bottom: 0;
+    background: #2b579a;
+    color: #fff;
+    font-size: 12px;
+    padding: 3px 14px;
+    display: flex;
+    justify-content: space-between;
+}
+
+@media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    .sidebar { flex: none; width: 100%; }
+    .content { width: 100%; }
+}
