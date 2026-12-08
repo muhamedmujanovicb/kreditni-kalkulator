@@ -12,7 +12,7 @@ otplata, rad u više valuta i PDF izvještaj. Napisana u čistom HTML/CSS/JavaSc
 
 > Projekat je izrađen kao **Zadatak 2** iz predmeta *Elektronsko bankarstvo i platni promet*.
 
-![Glavni prikaz aplikacije](docs/screenshots/01_osnovni_prikaz.png)
+![Glavni prikaz aplikacije](KreditniKalkulator/KreditniKalkulator/docs/screenshots/01_osnovni_prikaz.png)
 
 ## Sadržaj
 
